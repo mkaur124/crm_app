@@ -1,0 +1,18 @@
+<div class="box customer-card">
+  <div class="columns is-vcentered">
+    <div class="column is-one-quarter has-text-centered">
+      <% if customer.image.attached? %>
+        <%= image_tag customer.image, size: "150x150", class: "is-rounded" %>
+      <% else %>
+        <%= image_tag "placeholder.png", size: "150x150", class: "is-rounded" %>
+      <% end %>
+    </div>
+
+    <div class="column">
+      <h3 class="title is-4"><%= customer.full_name %></h3>
+      <p><strong>Email:</strong> <%= customer.email.presence || "N/A" %></p>
+      <p><strong>Phone:</strong> <%= customer.phone_number.presence || "N/A" %></p>
+      <p><strong>Notes:</strong> <%= customer.notes.presence || "None" %></p>
+    </div>
+  </div>
+</div>
